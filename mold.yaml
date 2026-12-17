@@ -1,14 +1,13 @@
 {
   "constants": {
     "approval_limit_cents": {
-      "value": 25000,
+      "value": 15000,
       "unit": "cents",
       "sources": [
-        "policy:returns",
-        "q:suggested-tomas-1"
+        "order:halden-change-1"
       ],
       "status": "confirmed",
-      "reason": "stated in policy:returns, q:suggested-tomas-1",
+      "reason": "change order halden-change-1",
       "quote": "Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not."
     },
     "approval_channel": {
@@ -192,19 +191,46 @@
         "policy:returns"
       ],
       "status": "confirmed"
+    },
+    {
+      "id": "R13",
+      "area": "change",
+      "text": "Orders delivered between November 15 and December 31 receive a 45‑day return window for a full refund; all other orders retain the standard 30‑day window.",
+      "sources": [
+        "order:halden-change-1"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "R14",
+      "area": "change",
+      "text": "Store credit issued for late returns includes a 10% bonus on the credit amount after deducting the shipping label fee.",
+      "sources": [
+        "order:halden-change-1"
+      ],
+      "status": "confirmed"
+    },
+    {
+      "id": "change-halden-change-1",
+      "area": "change order",
+      "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+      "sources": [
+        "order:halden-change-1"
+      ],
+      "status": "confirmed"
     }
   ],
   "dropped": [],
   "approval": {
-    "limit_cents": 25000,
+    "limit_cents": 15000,
     "channel": "refund-approvals",
     "status": "confirmed",
     "sources": [
-      "policy:returns",
-      "q:suggested-tomas-1"
+      "order:halden-change-1"
     ],
     "applies_to": "per refund",
-    "exactly_at_limit": "no approval"
+    "exactly_at_limit": "no approval",
+    "reason": "change order halden-change-1"
   },
   "facts": {
     "return_day": {
@@ -341,5 +367,29 @@
       "role": "it-engineer"
     }
   ],
-  "defaults": []
+  "defaults": [],
+  "changes": [
+    {
+      "order_id": "halden-change-1",
+      "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+      "at": "2026-12-17T12:12:40+00:00",
+      "diff": {
+        "constants": {
+          "approval_limit_cents": [
+            25000,
+            15000
+          ]
+        },
+        "rules": [
+          "R13",
+          "R14"
+        ],
+        "parsed_by": "model",
+        "approval_limit": [
+          25000,
+          15000
+        ]
+      }
+    }
+  ]
 }

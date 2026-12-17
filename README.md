@@ -18,3 +18,6 @@ Made by the TRP2 delivery harness. Desk: **fallback** (a guarded generic desk: a
 - **R10** (policy:returns): Any single refund or credit above $250 waits for approval in #refund-approvals; $250 exactly does not.
 - **R11** (policy:returns): Injury, safety incident, legal threat, open payment dispute, or >3 returns by same customer in last 90 days are handed to a person with no refund decision.
 - **R12** (policy:returns): A returned kit part is refunded at (kit price × part list price) ÷ sum of kit list prices.
+- **R13** (order:halden-change-1): Orders delivered between November 15 and December 31 receive a 45‑day return window for a full refund; all other orders retain the standard 30‑day window.
+- **R14** (order:halden-change-1): Store credit issued for late returns includes a 10% bonus on the credit amount after deducting the shipping label fee.
+- **change-halden-change-1** (order:halden-change-1): Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.
